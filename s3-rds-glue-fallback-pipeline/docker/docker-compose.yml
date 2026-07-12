@@ -1,0 +1,22 @@
+version: "3.9"
+
+# Local Postgres standing in for RDS during development/demo.
+# In real AWS, RDS_HOST in your .env points at the actual RDS endpoint;
+# for local runs point it at "localhost" (or "postgres" if the ingestion
+# container also joins this network).
+services:
+  postgres:
+    image: postgres:16
+    container_name: local-rds
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ingestion
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: changeme
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
